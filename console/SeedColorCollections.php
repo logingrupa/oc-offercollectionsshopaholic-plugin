@@ -75,6 +75,29 @@ class SeedColorCollections extends Command
     }
 
     /**
+     * Shared Collection row creator reused by SeedColorCollections and CollectionEditorialSeeder
+     * so Sluggable, Sortable, and CollectionModelHandler hooks run consistently while preserving
+     * --inactive opt-outs and base-locale attribute writes.
+     */
+    public static function createCollectionRow(
+        string $sSlug,
+        string $sName,
+        bool $bActive = true,
+        ?string $sBaseLocale = null
+    ): Collection {
+        $obCollection = new Collection();
+        if ($sBaseLocale !== null && method_exists($obCollection, 'translateContext')) {
+            $obCollection->translateContext($sBaseLocale);
+        }
+        $obCollection->name = $sName !== '' ? $sName : $sSlug;
+        $obCollection->slug = $sSlug;
+        $obCollection->active = $bActive;
+        $obCollection->save();
+
+        return $obCollection;
+    }
+
+    /**
      * One editorial row. Only the two fields that cannot be derived are
      * filled: the slug, which keys the row to the family, and the name,
      * which is the family's own display name until an editor improves it.
@@ -86,10 +109,6 @@ class SeedColorCollections extends Command
      */
     protected function createRow(string $sSlug, string $sName, bool $bActive): void
     {
-        $obCollection = new Collection();
-        $obCollection->name = $sName !== '' ? $sName : $sSlug;
-        $obCollection->slug = $sSlug;
-        $obCollection->active = $bActive;
-        $obCollection->save();
+        self::createCollectionRow($sSlug, $sName, $bActive);
     }
 }

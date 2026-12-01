@@ -3,6 +3,7 @@
 use Event;
 use System\Classes\PluginBase;
 
+use Logingrupa\OfferCollectionsShopaholic\Classes\Event\AgentCommerceCollectionBridge;
 use Logingrupa\OfferCollectionsShopaholic\Classes\Event\Collection\CollectionModelHandler;
 use Logingrupa\OfferCollectionsShopaholic\Classes\Event\BackendMenuHandler;
 
@@ -37,6 +38,7 @@ class Plugin extends PluginBase
     {
         Event::subscribe(BackendMenuHandler::class);
         Event::subscribe(CollectionModelHandler::class);
+        Event::subscribe(AgentCommerceCollectionBridge::class);
     }
 
     /**
@@ -61,6 +63,10 @@ class Plugin extends PluginBase
         $this->registerConsoleCommand(
             'offercollections.seed_color_collections',
             \Logingrupa\OfferCollectionsShopaholic\Console\SeedColorCollections::class
+        );
+        $this->registerConsoleCommand(
+            'offercollections.seed_editorial_copy',
+            \Logingrupa\OfferCollectionsShopaholic\Console\SeedCollectionEditorialCopy::class
         );
     }
 }
